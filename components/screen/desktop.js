@@ -39,16 +39,9 @@ export class Desktop extends Component {
         this.setContextListeners();
         this.setEventListeners();
         this.checkForNewFolders();
-        // windows are fiddly on a phone, so go straight to the portfolio there
-        window.addEventListener('booted', this.onBooted);
-    }
-
-    onBooted = () => {
-        if (window.innerWidth < 640) this.openApp("portfolio");
     }
 
     componentWillUnmount() {
-        window.removeEventListener('booted', this.onBooted);
         this.removeContextListeners();
     }
 
